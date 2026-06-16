@@ -1,4 +1,5 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { Alerta } from './alerta';
 
 @Component({
   selector: 'app-root',
@@ -7,5 +8,15 @@ import { Component, signal } from '@angular/core';
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('LivroAngular2');
+
+  title: string = 'Livro Angular 2';
+
+  foto: string = 'favicon.ico';
+
+  constructor(private service: Alerta) { }
+
+  enviarMsg(): void {
+    this.service.msgAlerta();
+  }
+
 }
